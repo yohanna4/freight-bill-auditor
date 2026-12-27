@@ -1,0 +1,30 @@
+# Render settings. One free server runs the API and the web app.
+# Values marked "sync: false" are secret or personal. Enter them in Render, never here.
+services:
+  - type: web
+    name: freight-bill-auditor
+    runtime: node
+    plan: free
+    region: ohio
+    autoDeploy: false
+    buildCommand: cd web && npm ci --include=dev && npm run build && cd ../server && npm ci --include=dev && npm run build
+    startCommand: cd server && node dist/main.js
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: '24' }
+      - { key: GEMINI_MODEL, value: gemini-3.5-flash }
+      - { key: COMPANY_NAME, value: Miller Supply Co. }
+      # Shows the page that sends the trucking company's prepared emails. Remove it after the demo.
+      - { key: DEMO_EMAILS, value: 'on' }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: EIA_API_KEY, sync: false }
+      - { key: GOOGLE_CLIENT_ID, sync: false }
+      - { key: GOOGLE_CLIENT_SECRET, sync: false }
+      - { key: GOOGLE_REDIRECT_URI, sync: false }
+      - { key: FIREBASE_SERVICE_ACCOUNT_JSON, sync: false }
+      - { key: FIREBASE_WEB_API_KEY, sync: false }
+      - { key: AGENT_EMAIL, sync: false }
+      - { key: TRUCKING_COMPANY_EMAIL, sync: false }
+      - { key: ALLOWED_EMAILS, sync: false }
+      - { key: TOKEN_ENCRYPTION_KEY, sync: false }
+      - { key: JOB_SECRET, sync: false }

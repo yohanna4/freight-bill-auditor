@@ -1,0 +1,124 @@
+/* One bill. The eye goes to the title, then to what to do, then to a small box that says why. */
+.mid h1{font-size:34px;line-height:1.15;letter-spacing:-.022em}
+.mid .iss{margin-top:8px;white-space:normal;font-weight:400}
+.path{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-top:30px}
+.path .task{border-color:#d9dce2;box-shadow:0 1px 2px rgb(17 24 39/.05),0 18px 44px -14px rgb(17 24 39/.16)}
+.halves{display:grid;grid-template-columns:1fr 1fr}
+
+/* Why, in a few words */
+.why{min-width:0;padding:20px 24px 6px}
+.why>h2{font-size:18px}
+.reason{padding:14px 0}.reason+.reason{border-top:1px solid var(--line)}.reason p{color:var(--soft)}.reason p+p{margin-top:8px}
+.reason h3{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin:0 0 4px;font-size:16px;font-weight:600}
+.why>details{border-top:1px solid var(--line)}.why>details[open]{padding-bottom:20px}
+.why>details>summary{min-height:54px;font-weight:500}.why>details>summary>span{margin-left:auto;color:var(--soft);font-weight:400}
+
+/* Buttons that open a file */
+.opens{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin-top:12px}
+.opens small{display:block;margin-top:4px;color:var(--soft);font-size:14px}
+.why>.opens{margin:4px 0 20px}.why>.opens .btn{flex:1 1 100%}
+.btn.file{max-width:100%}.btn.file span{min-width:0;overflow-wrap:anywhere}.btn.file .lucide{flex:none;width:17px;height:17px;color:var(--soft)}
+
+/* On a normal screen the whole task fits without scrolling. */
+@media (min-width:1180px){
+  .path{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  /* If a long email does not fit, its buttons stay in view. */
+  .approve .acts,.halves{position:sticky;bottom:0;margin:8px -28px -20px;padding:12px 28px 20px;border-top:1px solid var(--line);border-radius:0 0 14px 14px;background:var(--card)}
+}
+.task{overflow:clip}
+/* The page stays still, and each side scrolls by itself. On a phone the page scrolls. */
+@media (min-width:1180px) and (min-height:600px){
+  .mid{display:flex;flex-direction:column;height:calc(100dvh - 68px);padding-bottom:24px}
+  .mid>*{flex:none}.mid>.back{align-self:flex-start}
+  .mid>.path{flex:1 0 320px;height:0;grid-template-rows:minmax(0,1fr)}
+  .path>*{position:relative;max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+
+/* The steps */
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
+.steps li{position:relative;padding:32px 14px 0 0;color:var(--soft);line-height:1.35;font-weight:500}
+.steps li::before{content:"";position:absolute;top:0;left:0;z-index:1;width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);background:var(--page)}
+.steps li::after{content:"";position:absolute;top:10px;left:22px;right:0;height:2px;background:#cfd5df}
+.steps li:last-child::after{display:none}
+.steps .done{color:var(--ink)}
+.steps .done::before{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 9.5 3 3 6-6.5'/%3E%3C/svg%3E") center/18px no-repeat}
+.steps .done::after{background:var(--green)}
+.steps .now{color:var(--ink);font-weight:600}.steps .now::before{border:7px solid var(--accent);background:var(--card)}
+.steps small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--soft)}.steps .now small{color:var(--accent)}
+
+/* All charges */
+.charges{width:100%;margin-bottom:18px;border-collapse:separate;border-spacing:0;color:var(--soft)}
+.charges th,.charges td{padding:11px 0 11px 14px;border-top:1px solid var(--line);text-align:right;vertical-align:top;font-weight:400;white-space:nowrap}
+.charges th:first-child{padding-left:0;text-align:left;white-space:normal;overflow-wrap:break-word}
+.charges thead th{padding-top:0;border-top:0;font-size:15px}
+.charges .lucide{width:17px;height:17px;margin-left:8px;color:var(--green);vertical-align:-3px}
+.charges .wrong th,.charges .wrong td:last-child{color:var(--ink);font-weight:600}
+.charges tfoot>tr>*{color:var(--ink);font-weight:600}
+
+/* The diesel price */
+.fuel dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin-top:4px}
+.fuel dt,.fuel small{color:var(--soft);font-size:14px}.fuel dd{font-weight:500}.fuel small{display:block;font-weight:400}
+.fuel p{margin-top:12px;color:var(--soft);font-size:15px}
+
+/* Whose turn it is */
+.turn{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 28px}
+.turn>div{flex:1;min-width:200px}
+.turn h2{font-size:21px;line-height:1.3;letter-spacing:-.012em}.turn p{margin-top:3px;color:var(--soft)}
+.turn .spin{margin:0}
+.dot{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--gray-t);color:var(--soft)}
+.turn .dot .lucide{width:20px;height:20px}
+.turn.you{gap:12px}.turn .light{width:10px;height:10px;background:var(--amber)}
+.turn.done .dot{background:var(--green);color:#fff}
+.turn .saved{margin:0;color:var(--green);text-align:right}.saved b{display:block;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.part{padding:16px 28px 20px;border-top:1px solid var(--line)}
+.part>h3{margin:0;font-size:18px;line-height:1.35;font-weight:600}.part>h3+p{margin-top:6px}.part>p+p{margin-top:8px}
+.path .btn.main{border-color:var(--accent)}
+.path .btn.main:hover{background:var(--accent-dark)}.path .btn.danger{border-color:var(--red)}
+
+/* The email that waits for approval, shown as the letter they will get */
+.mailhead{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.mailhead div{display:flex;gap:8px}.mailhead div+div{margin-top:4px}.mailhead dt{flex:none;width:66px;color:var(--soft)}.mailhead dd{min-width:0;overflow-wrap:anywhere}
+.mail{padding:20px 0 6px;white-space:pre-line;overflow-wrap:anywhere;text-wrap:wrap;line-height:1.55}
+textarea{display:block;width:100%;min-height:300px;margin-top:16px;padding:18px;border:1px solid var(--edge);border-radius:10px;background:var(--card);line-height:1.55;caret-color:var(--accent);resize:vertical;field-sizing:content}
+.message+p{margin-top:12px}
+
+/* Their words and the documents they sent, beside a question */
+.task blockquote{margin:8px 0 14px;border:1px solid var(--line);background:var(--quiet)}
+.sent{display:grid;gap:10px;margin-bottom:14px}
+.paper{display:flex;align-items:flex-start;gap:10px;padding:0 8px 0 16px;border:1px solid var(--line);border-radius:10px}.paper details{flex:1;min-width:0}
+.path .paper .file{flex:none;min-height:44px;margin:2px 0;border-color:transparent}
+.sent summary{gap:10px;min-height:48px;font-weight:500;overflow-wrap:anywhere}
+.sent summary::before{order:1;margin-left:auto}.sent .lucide{color:var(--accent)}
+.sent p{padding:0 0 14px 28px;white-space:pre-line;overflow-wrap:anywhere}
+
+/* Emails and history */
+.activity{margin-top:26px}
+.activity li{position:relative;display:flex;gap:14px;padding-bottom:18px}
+.activity li:last-child{padding-bottom:0}
+.activity li:not(:last-child)::before{content:"";position:absolute;top:32px;bottom:0;left:15px;width:2px;background:var(--line)}
+.activity .dot{width:32px;height:32px;background:var(--gray-t)}.activity .dot .lucide{width:16px;height:16px}
+.activity li>div{flex:1;min-width:0;padding-top:4px;overflow-wrap:anywhere}
+.activity small{display:block;color:var(--soft);font-size:14px}
+.activity summary{min-height:44px;margin:-14px 0 -10px;justify-content:space-between;font-weight:500}
+.activity summary::before{order:1}
+.letter{margin:12px 0 8px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:0 1px 2px rgb(17 24 39/.04)}
+.letter>p{white-space:pre-line;text-wrap:wrap}
+@media (max-width:600px){
+  .halves .btn{padding:9px 6px}.halves .lucide{display:none}
+  .mid h1{font-size:29px}
+  .charges th,.charges td{padding-left:10px;font-size:15px}.charges .lucide{width:15px;height:15px;margin-left:5px}
+  .why{padding:18px 18px 4px}
+  .turn{padding:20px 18px}.turn .saved{flex-basis:100%;text-align:left}.part{padding:20px 18px 22px}
+  .approve .acts{gap:8px}.approve .btn{padding:9px 13px}.approve .btn:not(.main) .lucide{display:none}
+  .steps li{padding-right:8px;font-size:14px}.steps small{font-size:13px}
+}
+
+/* The agreed price */
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:14px}
+.fields.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.field{display:block;min-width:0}.field span{display:block;margin-bottom:4px;font-weight:600}.field small{display:block;margin-top:4px;font-size:14px}
+.field input{width:100%;min-height:44px;padding:8px 11px;border:1px solid var(--edge);border-radius:10px;background:var(--card)}
+.field input:hover{border-color:var(--accent)}.field input[aria-invalid=true]{border-color:var(--red);background:var(--red-t)}
+.price fieldset{min-width:0;margin:18px 0 0;padding:0;border:0}.price legend{padding:0;font-weight:600}
+.price fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.price fieldset input{flex:none;width:18px;height:18px;margin:0}

@@ -1,0 +1,40 @@
+{
+  "name": "freight-bill-auditor-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file=.env dist/main.js",
+    "dev": "tsx watch --env-file=.env src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "samples:make": "tsx scripts/make-samples.ts",
+    "samples:load": "tsx --env-file=.env scripts/load-samples.ts",
+    "samples:read": "tsx --env-file=.env scripts/read-samples.ts",
+    "gmail:connect": "tsx --env-file=.env scripts/connect-gmail.ts",
+    "demo": "tsx test/demo-server.ts"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.7.6",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pdfkit": "^0.17.7",
+    "pdfkit": "^0.21.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/platform-express": "^12.7.6",
+    "firebase-admin": "^14.7.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "unpdf": "^3.1.0"
+  }
+}

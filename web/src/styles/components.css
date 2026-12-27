@@ -1,0 +1,46 @@
+/* Icons always stand beside words, so they are hidden from screen readers. */
+.lucide{flex:none;width:18px;height:18px}
+.file{display:flex;align-items:center;gap:8px}
+
+/* Buttons */
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border:1px solid #d9dce2;border-radius:10px;background:var(--card);color:inherit;font-weight:500;text-decoration:none;transition:background-color var(--quick),border-color var(--quick)}
+.btn:hover{border-color:#aeb4bf;background:var(--hover)}
+.btn:active{background:var(--accent-t)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn:disabled,.sw:disabled{opacity:.55;cursor:default;pointer-events:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn.danger{border-color:var(--red);background:var(--red);color:#fff}.btn.danger:hover{background:#7d162b}
+
+/* Quotes and choices */
+blockquote{margin:6px 0 14px;padding:14px 18px;border-radius:10px;background:var(--quiet);overflow-wrap:anywhere;white-space:pre-line}
+select{min-height:44px;max-width:100%;padding:8px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:inherit;font:inherit;text-overflow:ellipsis}
+select:hover{border-color:var(--accent)}
+
+/* Sections that open */
+summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:9px;height:9px;margin:0 3px 0 1px;border:solid var(--soft);border-width:0 1.75px 1.75px 0;transform:rotate(-45deg);transition:transform var(--quick)}
+[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+summary:hover{color:var(--accent)}
+details.pad{padding-top:10px;padding-bottom:10px}details.pad[open]{padding-bottom:18px}
+
+/* Messages, work in progress and loading */
+.warn{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;padding:12px 16px;border:1px solid var(--amber-line);border-radius:12px;background:var(--amber-t)}
+.warn .btn{flex:none}.warn span{flex:1}.warn>.lucide{color:var(--amber-ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:12px;background:var(--ink);color:#fff;font-weight:500;box-shadow:0 6px 20px rgb(23 38 58/.22);animation:arrive 200ms cubic-bezier(.2,.8,.2,1)}
+.toast:empty{display:none}
+@keyframes arrive{from{opacity:0;transform:translate(-50%,8px)}}
+.working{display:flex;align-items:flex-start;gap:10px;font-weight:500}.head .working{color:var(--accent)}
+.spin{flex:none;width:18px;height:18px;margin-top:4px;border:3px solid #d9dce2;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+/* Appears only if loading takes a moment, so quick pages do not flash. */
+.bones{animation:show 200ms 200ms backwards}
+.bones i{display:block;border-radius:6px;background:#e9ebee;animation:breathe 1.4s ease-in-out infinite alternate}
+.bones .card{display:grid;gap:14px;margin-top:28px;padding:22px 24px}
+@keyframes show{from{opacity:0}}
+@keyframes breathe{to{opacity:.5}}
+@media (max-width:600px){.warn{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){
+  .toast,.bones,.bones i{animation:none}.spin{animation-duration:3s}
+}

@@ -1,0 +1,47 @@
+{
+  "documents": [
+    {
+      "document": 0,
+      "type": "OTHER",
+      "bill": null,
+      "proof": null
+    },
+    {
+      "document": 1,
+      "type": "BILL",
+      "bill": {
+        "carrierName": "PINE RIDGE TRUCKING",
+        "billNumber": "20558",
+        "loadNumbers": [
+          "4809"
+        ],
+        "charges": [
+          {
+            "kind": "TRIP",
+            "name": "FREIGHT CHARGE................ ",
+            "amount": "1,120.00",
+            "sourceText": "FREIGHT CHARGE................ 1,120.00"
+          },
+          {
+            "kind": "FUEL",
+            "name": "FSC........................... ",
+            "amount": "171.79",
+            "sourceText": "FSC........................... 171.79"
+          }
+        ],
+        "total": "1,291.79",
+        "totalSourceText": "BALANCE DUE................... 1,291.79"
+      },
+      "proof": null
+    },
+    {
+      "document": 2,
+      "type": "DELIVERY_PROOF",
+      "bill": null,
+      "proof": {
+        "loadNumber": "4809",
+        "deliveredDate": "18 Dec 2026"
+      }
+    }
+  ]
+}

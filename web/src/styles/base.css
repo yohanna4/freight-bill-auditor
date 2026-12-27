@@ -1,0 +1,28 @@
+:root{
+  --ink:#111827;--soft:#5f6673;--line:#e5e7eb;--page:#fff;--card:#fff;--quiet:#f7f7f8;--hover:#f4f5f6;
+  /* Main buttons, and whatever is chosen or happening now. */
+  --accent:#131a29;--accent-dark:#2b3447;--accent-t:#f0f1f4;--red:#a8202c;--red-t:#fdf0f0;--green:#17603f;--green-t:#ebf9f2;
+  --amber:#cd7a2b;--amber-t:#fcf2cc;--amber-line:#ecdca6;--amber-ink:#83460f;--gray-t:#f1f2f4;
+  /* Edges of controls: at least 3:1 on both white and the page colour. */
+  --edge:#858c99;
+  --quick:160ms cubic-bezier(.2,.8,.2,1);
+  accent-color:var(--accent);
+}
+*,::before,::after{box-sizing:border-box}
+::selection{background:#dfe2e8}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.5 "Inter Variable",Inter,system-ui,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input{caret-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,p,dl,dd,ul,ol{margin:0}
+ul,ol{list-style:none;padding:0}
+h1{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-size:18px;line-height:1.35;font-weight:600}
+p{text-wrap:pretty}
+.soft{color:var(--soft)}.red{color:var(--red)}.green{color:var(--green)}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:600px){h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}

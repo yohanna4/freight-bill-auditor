@@ -1,0 +1,53 @@
+{
+  "documents": [
+    {
+      "document": 0,
+      "type": "OTHER",
+      "bill": null,
+      "proof": null
+    },
+    {
+      "document": 1,
+      "type": "BILL",
+      "bill": {
+        "carrierName": "Bluebird Haulage",
+        "billNumber": "BH-2291",
+        "loadNumbers": [
+          "4821"
+        ],
+        "charges": [
+          {
+            "kind": "TRIP",
+            "name": "Trip price",
+            "amount": "1,450.00",
+            "sourceText": "Trip price $1,450.00"
+          },
+          {
+            "kind": "FUEL",
+            "name": "Fuel surcharge",
+            "amount": "259.78",
+            "sourceText": "Fuel surcharge $259.78"
+          },
+          {
+            "kind": "FEE",
+            "name": "Unloading fee",
+            "amount": "75.00",
+            "sourceText": "Unloading fee $75.00"
+          }
+        ],
+        "total": "1,784.78",
+        "totalSourceText": "Total due $1,784.78"
+      },
+      "proof": null
+    },
+    {
+      "document": 2,
+      "type": "DELIVERY_PROOF",
+      "bill": null,
+      "proof": {
+        "loadNumber": "4821",
+        "deliveredDate": "December 24, 2026"
+      }
+    }
+  ]
+}

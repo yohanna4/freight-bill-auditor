@@ -1,0 +1,38 @@
+{
+  "documents": [
+    {
+      "document": 0,
+      "type": "OTHER",
+      "bill": null,
+      "proof": null
+    },
+    {
+      "document": 1,
+      "type": "BILL",
+      "bill": {
+        "carrierName": "Harbor Road Carriers",
+        "billNumber": "HRC-118",
+        "loadNumbers": [
+          "4823"
+        ],
+        "charges": [
+          {
+            "kind": "TRIP",
+            "name": "Trip price ",
+            "amount": "890.00",
+            "sourceText": "Trip price $890.00"
+          },
+          {
+            "kind": "FUEL",
+            "name": "Fuel surcharge ",
+            "amount": "114.30",
+            "sourceText": "Fuel surcharge $114.30"
+          }
+        ],
+        "total": "1,004.30",
+        "totalSourceText": "Total due $1,004.30"
+      },
+      "proof": null
+    }
+  ]
+}

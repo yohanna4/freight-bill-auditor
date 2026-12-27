@@ -1,0 +1,47 @@
+{
+  "documents": [
+    {
+      "document": 0,
+      "type": "OTHER",
+      "bill": null,
+      "proof": null
+    },
+    {
+      "document": 1,
+      "type": "BILL",
+      "bill": {
+        "carrierName": "Lakeshore Freightways",
+        "billNumber": "LF-7712",
+        "loadNumbers": [
+          "4806"
+        ],
+        "charges": [
+          {
+            "kind": "TRIP",
+            "name": "Trip price ",
+            "amount": "1,300.00",
+            "sourceText": "Trip price $1,300.00"
+          },
+          {
+            "kind": "FUEL",
+            "name": "Fuel surcharge ",
+            "amount": "286.00",
+            "sourceText": "Fuel surcharge $286.00"
+          }
+        ],
+        "total": "1,586.00",
+        "totalSourceText": "Total due $1,586.00"
+      },
+      "proof": null
+    },
+    {
+      "document": 2,
+      "type": "DELIVERY_PROOF",
+      "bill": null,
+      "proof": {
+        "loadNumber": "4806",
+        "deliveredDate": "December 18, 2026"
+      }
+    }
+  ]
+}

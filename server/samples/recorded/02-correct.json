@@ -1,0 +1,47 @@
+{
+  "documents": [
+    {
+      "document": 0,
+      "type": "OTHER",
+      "bill": null,
+      "proof": null
+    },
+    {
+      "document": 1,
+      "type": "BILL",
+      "bill": {
+        "carrierName": "Cedar Line Transport",
+        "billNumber": "CL-3301",
+        "loadNumbers": [
+          "4790"
+        ],
+        "charges": [
+          {
+            "kind": "TRIP",
+            "name": "Line haul: ",
+            "amount": "1,180.00",
+            "sourceText": "Line haul: 1,180.00"
+          },
+          {
+            "kind": "FUEL",
+            "name": "Fuel: ",
+            "amount": "255.59",
+            "sourceText": "Fuel: 255.59"
+          }
+        ],
+        "total": "1,435.59",
+        "totalSourceText": "Amount payable: USD 1,435.59"
+      },
+      "proof": null
+    },
+    {
+      "document": 2,
+      "type": "DELIVERY_PROOF",
+      "bill": null,
+      "proof": {
+        "loadNumber": "4790",
+        "deliveredDate": "12/18/2026"
+      }
+    }
+  ]
+}

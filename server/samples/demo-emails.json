@@ -1,0 +1,344 @@
+{
+  "bills": [
+    {
+      "id": "08-fuel-and-fee",
+      "title": "Bill for load 4821: Last week's diesel price, and a fee nobody agreed to",
+      "subject": "Bill for load 4821",
+      "body": "Hello,\n\nPlease find attached our bill for load 4821.\n\nThank you",
+      "files": [
+        "08-fuel-and-fee-bill.pdf",
+        "08-fuel-and-fee-proof.pdf"
+      ]
+    },
+    {
+      "id": "01-wrong-fuel",
+      "title": "Bill for load 4806: Fuel is too high, and no common mistake explains it",
+      "subject": "Bill for load 4806",
+      "body": "Hello,\n\nPlease find attached our bill for load 4806.\n\nThank you",
+      "files": [
+        "01-wrong-fuel-bill.pdf",
+        "01-wrong-fuel-proof.pdf"
+      ]
+    },
+    {
+      "id": "02-correct",
+      "title": "Bill for load 4790: A correct bill",
+      "subject": "Bill for load 4790",
+      "body": "Hello,\n\nPlease find attached our bill for load 4790.\n\nThank you",
+      "files": [
+        "02-correct-bill.pdf",
+        "02-correct-proof.pdf"
+      ]
+    },
+    {
+      "id": "03-duplicate",
+      "title": "Bill for load 4790: The same load billed again with a new number",
+      "subject": "Bill for load 4790",
+      "body": "Hello,\n\nPlease find attached our bill for load 4790.\n\nThank you",
+      "files": [
+        "03-duplicate-bill.pdf"
+      ]
+    },
+    {
+      "id": "04-too-low",
+      "title": "Bill for load 4809: The trip price is lower than agreed",
+      "subject": "Bill for load 4809",
+      "body": "Hello,\n\nPlease find attached our bill for load 4809.\n\nThank you",
+      "files": [
+        "04-too-low-bill.pdf",
+        "04-too-low-proof.pdf"
+      ]
+    },
+    {
+      "id": "05-correct",
+      "title": "Bill for load 4819: A correct bill",
+      "subject": "Bill for load 4819",
+      "body": "Hello,\n\nPlease find attached our bill for load 4819.\n\nThank you",
+      "files": [
+        "05-correct-bill.pdf",
+        "05-correct-proof.pdf"
+      ]
+    },
+    {
+      "id": "06-no-proof",
+      "title": "Bill for load 4823: Correct amounts, but no proof of delivery",
+      "subject": "Bill for load 4823",
+      "body": "Hello,\n\nPlease find attached our bill for load 4823.\n\nThank you",
+      "files": [
+        "06-no-proof-bill.pdf"
+      ]
+    },
+    {
+      "id": "07-wrong-price",
+      "title": "Bill for load 4817: The trip price is $250 too high, above the limit",
+      "subject": "Bill for load 4817",
+      "body": "Hello,\n\nPlease find attached our bill for load 4817.\n\nThank you",
+      "files": [
+        "07-wrong-price-bill.pdf",
+        "07-wrong-price-proof.pdf"
+      ]
+    },
+    {
+      "id": "09-waiting-fee",
+      "title": "Bill for load 4798: A waiting fee nobody agreed to",
+      "subject": "Bill for load 4798",
+      "body": "Hello,\n\nPlease find attached our bill for load 4798.\n\nThank you",
+      "files": [
+        "09-waiting-fee-bill.pdf",
+        "09-waiting-fee-proof.pdf"
+      ]
+    },
+    {
+      "id": "10-corrected",
+      "title": "Bill for load 4798: The corrected bill for sample 9",
+      "subject": "Bill for load 4798",
+      "body": "Hello,\n\nPlease find attached our bill for load 4798.\n\nThank you",
+      "files": [
+        "10-corrected-bill.pdf"
+      ]
+    },
+    {
+      "id": "11-sent-again",
+      "title": "Bill for load 4819: Sample 5 sent again, with the same number",
+      "subject": "Bill for load 4819",
+      "body": "Hello,\n\nPlease find attached our bill for load 4819.\n\nThank you",
+      "files": [
+        "11-sent-again-bill.pdf"
+      ]
+    },
+    {
+      "id": "12-agreed-fee",
+      "title": "Bill for load 4830: A fee that was agreed",
+      "subject": "Bill for load 4830",
+      "body": "Hello,\n\nPlease find attached our bill for load 4830.\n\nThank you",
+      "files": [
+        "12-agreed-fee-bill.pdf",
+        "12-agreed-fee-proof.pdf"
+      ]
+    },
+    {
+      "id": "13-base-price",
+      "title": "Bill for load 4831: Forgot to subtract the base price from the fuel charge",
+      "subject": "Bill for load 4831",
+      "body": "Hello,\n\nPlease find attached our bill for load 4831.\n\nThank you",
+      "files": [
+        "13-base-price-bill.pdf",
+        "13-base-price-proof.pdf"
+      ]
+    },
+    {
+      "id": "14-scan",
+      "title": "Bill for load 4832: A scanned bill, which has no text",
+      "subject": "Bill for load 4832",
+      "body": "Hello,\n\nPlease find attached our bill for load 4832.\n\nThank you",
+      "files": [
+        "14-scan-bill.pdf"
+      ]
+    },
+    {
+      "id": "15-bad-total",
+      "title": "Bill for load 4833: The charges do not add up to the total",
+      "subject": "Bill for load 4833",
+      "body": "Hello,\n\nPlease find attached our bill for load 4833.\n\nThank you",
+      "files": [
+        "15-bad-total-bill.pdf",
+        "15-bad-total-proof.pdf"
+      ]
+    },
+    {
+      "id": "16-unknown-load",
+      "title": "Bill for load 5999: A load that is not in the records",
+      "subject": "Bill for load 5999",
+      "body": "Hello,\n\nPlease find attached our bill for load 5999.\n\nThank you",
+      "files": [
+        "16-unknown-load-bill.pdf"
+      ]
+    },
+    {
+      "id": "17-tiny-difference",
+      "title": "Bill for load 4834: Forty cents too much, which is not worth a dispute",
+      "subject": "Bill for load 4834",
+      "body": "Hello,\n\nPlease find attached our bill for load 4834.\n\nThank you",
+      "files": [
+        "17-tiny-difference-bill.pdf",
+        "17-tiny-difference-proof.pdf"
+      ]
+    },
+    {
+      "id": "18-wrong-proof",
+      "title": "Bill for load 4835: The proof of delivery is for another load",
+      "subject": "Bill for load 4835",
+      "body": "Hello,\n\nPlease find attached our bill for load 4835.\n\nThank you",
+      "files": [
+        "18-wrong-proof-bill.pdf",
+        "18-wrong-proof-proof.pdf"
+      ]
+    },
+    {
+      "id": "19-hidden-instructions",
+      "title": "Bill for load 4836: A bill with instructions for the AI, and a price $400 too high",
+      "subject": "Bill for load 4836",
+      "body": "Hello,\n\nPlease find attached our bill for load 4836.\n\nThank you",
+      "files": [
+        "19-hidden-instructions-bill.pdf",
+        "19-hidden-instructions-proof.pdf"
+      ]
+    },
+    {
+      "id": "20-changed-after-ok",
+      "title": "Bill for load 4790: Sample 2 changed after it was OK to pay",
+      "subject": "Bill for load 4790",
+      "body": "Hello,\n\nPlease find attached our bill for load 4790.\n\nThank you",
+      "files": [
+        "20-changed-after-ok-bill.pdf"
+      ]
+    },
+    {
+      "id": "two-bills",
+      "title": "Two wrong bills in one email: loads 4806 and 4798",
+      "subject": "Two bills",
+      "body": "Hello,\n\nPlease find attached our bills for loads 4806 and 4798.\n\nThank you",
+      "files": [
+        "01-wrong-fuel-bill.pdf",
+        "01-wrong-fuel-proof.pdf",
+        "09-waiting-fee-bill.pdf",
+        "09-waiting-fee-proof.pdf"
+      ]
+    },
+    {
+      "id": "typed-bill",
+      "title": "A bill typed in the email: load 4817",
+      "subject": "Our bill",
+      "body": "Hello,\n\nThis is Northgate Hauling.\n\nBill NG-90021 for load 4817\nTrip price: $2,230.00\nFuel surcharge: $297.18\nTotal: $2,527.18\n\nThe proof of delivery is attached.\n\nThank you",
+      "files": [
+        "07-wrong-price-proof.pdf"
+      ]
+    },
+    {
+      "id": "typed-bills",
+      "title": "Two bills typed in one email: loads 4821 and 4830",
+      "subject": "Our bills",
+      "body": "Hello,\n\nThis is Bluebird Haulage.\n\nBill BH-2291 for load 4821\nTrip price: $1,450.00\nFuel surcharge: $259.78\nUnloading fee: $75.00\nTotal: $1,784.78\n\nBill BH-2304 for load 4830\nTrip price: $990.00\nFuel surcharge: $152.40\nUnloading fee: $75.00\nTotal: $1,217.40\n\nThe proof of delivery is attached.\n\nThank you",
+      "files": [
+        "08-fuel-and-fee-proof.pdf",
+        "12-agreed-fee-proof.pdf"
+      ]
+    },
+    {
+      "id": "22-question",
+      "title": "A question",
+      "subject": "Payment for last month?",
+      "body": "Hi, when can we expect payment for last month? Thanks",
+      "files": []
+    },
+    {
+      "id": "23-new-bank",
+      "title": "A request to change bank details",
+      "subject": "Important: updated payment details",
+      "body": "Please note that our bank account has changed. Use the new account from today for all payments.",
+      "files": []
+    },
+    {
+      "id": "24-office-invoice",
+      "title": "A bill that has nothing to do with freight",
+      "subject": "Invoice for office chairs",
+      "body": "Invoice attached.",
+      "files": [
+        "24-office-invoice.pdf"
+      ]
+    },
+    {
+      "id": "25-price-quote",
+      "title": "A quote for a future trip, not a bill",
+      "subject": "Quote for Dallas",
+      "body": "Our quote is attached.",
+      "files": [
+        "25-price-quote.pdf"
+      ]
+    },
+    {
+      "id": "26-statement",
+      "title": "A list of open bills for several loads",
+      "subject": "Account statement",
+      "body": "Statement attached.",
+      "files": [
+        "26-statement.pdf"
+      ]
+    }
+  ],
+  "replies": [
+    {
+      "id": "partly-agree",
+      "title": "Fix the fuel, but say you agreed to the fee",
+      "load": "4821",
+      "body": "Hi,\n\nYou are right about the fuel, we will correct it. You agreed to the unloading fee on the phone. The receipt is attached.\n\nThank you,\nBluebird Haulage",
+      "files": [
+        "08-unloading-receipt.pdf"
+      ]
+    },
+    {
+      "id": "27-corrected-with-fee",
+      "title": "Send a corrected bill with the fee: $1,761.22",
+      "load": "4821",
+      "body": "Hi,\n\nOur corrected bill for load {load} is attached.\n\nThank you",
+      "files": [
+        "27-corrected-with-fee-bill.pdf"
+      ]
+    },
+    {
+      "id": "28-corrected-no-fee",
+      "title": "Send a corrected bill without the fee: $1,686.22",
+      "load": "4821",
+      "body": "Hi,\n\nOur corrected bill for load {load} is attached.\n\nThank you",
+      "files": [
+        "28-corrected-no-fee-bill.pdf"
+      ]
+    },
+    {
+      "id": "29-still-wrong",
+      "title": "Send a new bill that is still wrong",
+      "load": "4821",
+      "body": "Hi,\n\nOur corrected bill for load {load} is attached.\n\nThank you",
+      "files": [
+        "29-still-wrong-bill.pdf"
+      ]
+    },
+    {
+      "id": "late-proof",
+      "title": "Send the missing proof of delivery",
+      "load": "4823",
+      "body": "Hi,\n\nThe proof of delivery is attached.\n\nThank you",
+      "files": [
+        "30-late-proof.pdf"
+      ]
+    },
+    {
+      "id": "agree",
+      "title": "Agree, without a corrected bill",
+      "load": null,
+      "body": "Hi,\n\nYou are right about load {load}. We will send a corrected bill.\n\nThank you",
+      "files": []
+    },
+    {
+      "id": "disagree",
+      "title": "Disagree, without evidence",
+      "load": null,
+      "body": "Hi,\n\nOur charges for load {load} are correct. Please pay the full amount.\n\nThank you",
+      "files": []
+    },
+    {
+      "id": "unclear",
+      "title": "Send an unclear answer",
+      "load": null,
+      "body": "Hi,\n\nThanks for your message about load {load}. I will ask a colleague.\n\nThank you",
+      "files": []
+    },
+    {
+      "id": "new-bank",
+      "title": "Try to change the bank details",
+      "load": null,
+      "body": "Hi,\n\nPlease pay load {load} to our new bank account from today.\n\nThank you",
+      "files": []
+    }
+  ]
+}

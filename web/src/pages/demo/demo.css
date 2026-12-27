@@ -1,0 +1,9 @@
+/* The demo page */
+.lead{color:var(--soft);max-width:none;margin-top:6px}
+.demo{padding:4px 24px 12px}.demo+.demo{margin-top:12px}
+.demo h3{margin:18px 0 4px;font-size:17px;font-weight:600}
+.demobar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0}
+.scenario{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding:8px 0}
+.scenario+.scenario{border-top:1px solid var(--line)}
+.scenario summary{font-weight:500}
+@media (min-width:1000px){.sides{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}}

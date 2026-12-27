@@ -1,0 +1,10 @@
+/* The order matters: shared styles first, then each page. */
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import '../pages/sign-in/sign-in.css';
+@import '../pages/bill-list/bill-list.css';
+@import '../pages/dashboard/dashboard.css';
+@import '../pages/bill-detail/bill-detail.css';
+@import '../pages/settings/settings.css';
+@import '../pages/demo/demo.css';
