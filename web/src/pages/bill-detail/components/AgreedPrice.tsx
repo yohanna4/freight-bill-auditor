@@ -41,7 +41,7 @@ export function AgreedPrice(props: PanelProps & { ask: NonNullable<IssueDetail['
     if (terms === undefined) return;
     void save(
       () => api.setPrice(bill.id, bill.version, { pickupAt: pickup, tripPriceCents: trip, fuel: terms, fees: fees.map((index) => ask.fees[index]!) }),
-      (after) => (after.state === 'OK_TO_PAY' ? 'Saved. The bill is OK to pay' : after.draft ? 'Saved. The email is ready to read' : 'Saved. The bill was checked with this price'),
+      (after) => (after.state === 'OK_TO_PAY' ? 'Saved. The bill is OK to pay' : after.state === 'WAITING_FOR_REPLY' ? 'Saved. The email was sent' : after.draft?.needsApproval ? 'Saved. The email is ready to read' : 'Saved. The bill was checked with this price'),
     );
   };
   return (

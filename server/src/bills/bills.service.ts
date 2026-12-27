@@ -87,18 +87,26 @@ export class BillsService {
     return this.goOn(id);
   }
 
-  /** The next email is written now, so the person does not have to wait for the next check. If it fails, that check does it. */
+  /**
+   * The next email is written now, and sent when it needs no approval, so the person does not have to
+   * wait for the next check. If something fails, that check does it.
+   */
   private async goOn(id: string) {
     const after = await this.store.get('issues', id);
-    if (after?.state === 'EMAIL_READY') await this.disputes.write(id).catch(() => undefined);
+    if (after?.state === 'EMAIL_READY') await this.disputes.write(id).then(() => this.sendReady(id)).catch(() => undefined);
     return this.one(id);
+  }
+
+  /** Sends only an email that is approved or allowed to go out by itself, and nothing while paused. */
+  private async sendReady(id: string) {
+    const issue = await this.store.get('issues', id);
+    if (issue?.outgoingId) await this.disputes.send(issue.outgoingId);
   }
 
   async approve(id: string, version: number, text: string | null, person: string) {
     mustBeSaved(await this.disputes.approve(id, version, text, person));
     // Sent now if possible. If anything goes wrong, the approval is saved and the next check continues safely.
-    const issue = await this.store.get('issues', id);
-    if (issue?.outgoingId) await this.disputes.send(issue.outgoingId).catch(() => undefined);
+    await this.sendReady(id).catch(() => undefined);
     return this.one(id);
   }
 

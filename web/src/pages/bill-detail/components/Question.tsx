@@ -9,7 +9,7 @@ export function Question(props: PanelProps & { question: NonNullable<IssueDetail
   const { busy, problem, save } = useDecision(props);
   const answer = (choice: 'AGREED' | 'NOT_AGREED') => save(
     () => api.answer(bill.id, bill.version, choice),
-    (after) => (after.state === 'OK_TO_PAY' ? 'Saved. The bill is OK to pay' : after.draft ? 'Saved. The next email is ready to read' : 'Saved. The agent goes on from here'),
+    (after) => (after.state === 'OK_TO_PAY' ? 'Saved. The bill is OK to pay' : after.state === 'WAITING_FOR_REPLY' ? 'Saved. The next email was sent' : after.draft?.needsApproval ? 'Saved. The next email is ready to read' : 'Saved. The agent goes on from here'),
   );
   return (
     <section className="part">

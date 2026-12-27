@@ -4,6 +4,7 @@ import type { INestApplication } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { partlyAgree, replyFile } from '../samples/replies.js';
 import { samples } from '../samples/samples.js';
+import { BillsService } from '../src/bills/bills.service.js';
 import { detail } from '../src/bills/view.js';
 import { makeApp } from './app.js';
 import { makeWorld, type World } from './world.js';
@@ -221,6 +222,29 @@ describe('answering a question and linking an email', () => {
     expect((await call('POST', `${path}/answer`, 'owner', { version: one.version, choice: 'PAY_BILLED' })).status).toBe(409);
     const after = await (await call('POST', `${path}/answer`, 'owner', { version: one.version, choice: 'AGREED' })).json();
     expect(after).toMatchObject({ agreedCents: 176122, question: null, draft: { kind: 'CORRECTION', needsApproval: true } });
+  });
+  it.each([
+    ['sends it at once when it needs no approval', false, { sent: 2, state: 'WAITING_FOR_REPLY' }],
+    ['sends nothing while the agent is paused', true, { sent: 1, state: 'EMAIL_READY' }],
+  ])('%s', async (_, paused, expected) => {
+    const own = await makeWorld();
+    const other = await makeApp(own, async () => ({}), { allowedEmails: ['owner@example.com'], jobSecret: JOB_SECRET, demoEmails: false });
+    try {
+      const main = samples.find(({ id }) => id.startsWith('08'))!;
+      await own.settings.change({ automaticSending: true }, 'Owner');
+      own.gmail.addSample(main);
+      await own.checkAll();
+      own.reader.replies = [{ points: partlyAgree.points }];
+      own.gmail.add('partly', { threadId: `thread-${main.id}`, body: partlyAgree.body, files: [replyFile(partlyAgree.receipt.filename)] });
+      await own.checkAll();
+      const [issue] = await own.store.list('issues');
+      expect(own.gmail.sent).toHaveLength(1);
+      await own.settings.change({ paused }, 'Owner');
+      const after = await other.get(BillsService).answer(issue!.id, issue!.version, 'AGREED', 'Owner');
+      expect({ sent: own.gmail.sent.length, state: after.state }).toEqual(expected);
+    } finally {
+      await other.close();
+    }
   });
   it('links an email only to an open bill from the same sender', async () => {
     world.gmail.add('lost', { threadId: 'other', subject: 'Hello', body: 'We will fix it.' });
