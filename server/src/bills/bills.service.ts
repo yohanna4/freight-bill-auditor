@@ -7,6 +7,7 @@ import type { Choice } from '../issues/choices.js';
 import { IssuesService, type AgreedPrice } from '../issues/issues.service.js';
 import { mustBeSaved } from '../issues/person-result.js';
 import type { IssueState } from '../issues/states.js';
+import { JobsService } from '../jobs/jobs.service.js';
 import { PricesService } from '../prices/prices.service.js';
 import { fileKinds } from '../replies/reading.js';
 import { RepliesService } from '../replies/replies.service.js';
@@ -28,6 +29,7 @@ export class BillsService {
     @Inject(RepliesService) private readonly replies: RepliesService,
     @Inject(PricesService) private readonly prices: PricesService,
     @Inject(GMAIL) private readonly gmail: Gmail,
+    @Inject(JobsService) private readonly jobs: JobsService,
   ) {}
 
   async list(state?: IssueState) {
@@ -84,7 +86,10 @@ export class BillsService {
 
   async setPrice(id: string, version: number, price: AgreedPrice, person: string) {
     mustBeSaved(await this.issues.setPrice(id, version, price, person));
-    return this.goOn(id);
+    const after = await this.goOn(id);
+    // Other bills may have waited for the same price. A check writes their emails, so this person does not wait for them.
+    if ((await this.disputes.toWrite()).length > 0) void this.jobs.soon();
+    return after;
   }
 
   /**

@@ -1,5 +1,6 @@
 import { Body, ConflictException, Controller, Get, HttpCode, Inject, NotFoundException, Param, Post } from '@nestjs/common';
 import { CurrentPerson, type Person } from '../auth/access.decorators.js';
+import { JobsService } from '../jobs/jobs.service.js';
 import { IdPipe } from '../shared/parse.pipe.js';
 import { linkEmailPipe, type LinkEmailDto } from './dto/link-email.dto.js';
 import { EmailsService } from './emails.service.js';
@@ -13,6 +14,7 @@ export class EmailsController {
   constructor(
     @Inject(EmailsService) private readonly emails: EmailsService,
     @Inject(RepliesService) private readonly replies: RepliesService,
+    @Inject(JobsService) private readonly jobs: JobsService,
   ) {}
 
   @Get('review')
@@ -25,6 +27,7 @@ export class EmailsController {
   @HttpCode(200)
   async link(@Param('id', emailId) id: string, @Body(linkEmailPipe) { issueId }: LinkEmailDto) {
     if (!(await this.replies.link(id, issueId))) throw new ConflictException('This email or bill has changed');
+    void this.jobs.soon();
     return { ok: true };
   }
 

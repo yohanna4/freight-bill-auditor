@@ -10,7 +10,7 @@ export type ReadResult =
   | { kind: 'READ'; reading: Reading }
   /** Gemini answered, but not in the format it was given. */
   | { kind: 'BAD_ANSWER' }
-  /** Busy, down or over the free limit. Try again at the next check. */
+  /** Still busy after a second try, down, or over the free limit. Try again at the next check. */
   | Unavailable;
 
 /** One open problem that a reply may answer. */

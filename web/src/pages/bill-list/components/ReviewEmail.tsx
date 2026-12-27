@@ -42,7 +42,7 @@ export function ReviewEmail({ email, api, say, done }: { email: Review; api: Api
               <option value="">Which bill is this about?</option>
               {email.canBeAbout.map((issue) => <option key={issue.id} value={issue.id}>{issue.id}, {issue.title}</option>)}
             </select>
-            {about && <button className="btn main" disabled={busy} onClick={() => void save(() => api.link(email.id, about), `Linked to ${about}. The agent reads it at the next check`)}><Link2 />Link</button>}
+            {about && <button className="btn main" disabled={busy} onClick={() => void save(() => api.link(email.id, about), `Linked to ${about}. The agent is reading it now`)}><Link2 />Link</button>}
           </>
         )}
         <button className="btn" disabled={busy} onClick={() => void save(() => api.seen(email.id))} aria-label={`Mark done: ${email.subject || 'this email'}`}><Check />Mark done</button>

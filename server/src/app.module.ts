@@ -6,7 +6,7 @@ import { ConfigModule } from './config/config.module.js';
 import { DemoModule } from './demo/demo.module.js';
 import { GmailModule } from './gmail/gmail.module.js';
 import { JobsModule } from './jobs/jobs.module.js';
-import { RepliesModule } from './replies/replies.module.js';
+import { EmailsModule } from './replies/emails.module.js';
 import { SettingsModule } from './settings/settings.module.js';
 import { StoreModule } from './store/store.module.js';
 
@@ -17,9 +17,9 @@ import { StoreModule } from './store/store.module.js';
     StoreModule,
     AuthModule,
 
-    // Features with addresses. They import the ones they need: issues, disputes, inbox, reader and prices.
+    // Features with addresses. They import the ones they need: issues, disputes, replies, inbox, reader and prices.
     BillsModule,
-    RepliesModule,
+    EmailsModule,
     JobsModule,
     SettingsModule,
     GmailModule,

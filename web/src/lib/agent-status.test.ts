@@ -15,4 +15,11 @@ describe('the state of the agent, in words', () => {
     expect(problems({ ...status, lastCheckAt: '2026-12-26T11:59:00Z', oldestWaitingAt: '2026-12-26T09:00:00Z' }, now)[0]?.text).toMatch(/2 hours/);
     expect(problems({ ...status, lastCheckAt: '2026-12-26T11:59:00Z', manyRejected: true }, now)[0]?.text).toMatch(/could not be confirmed/);
   });
+  it('says when Gemini refuses the key, instead of promising to try again', () => {
+    const status = { doing: null, lastRead: 0, nextToRead: null, gmail: { status: 'CONNECTED' as const, address: null }, manyRejected: false, emailsWaitingToBeRead: 1, oldestWaitingAt: null, demo: false, lastCheckAt: new Date().toISOString() };
+    const said = (code: string) => problems({ ...status, lastErrors: [code] }).map(({ text }) => text);
+    expect(said('GEMINI_401')).toEqual([expect.stringMatching(/refused the key/)]);
+    expect(said('GEMINI_404')).toEqual([expect.stringMatching(/model name/)]);
+    expect(said('GEMINI_BUSY')).toEqual([expect.stringMatching(/will try again/)]);
+  });
 });

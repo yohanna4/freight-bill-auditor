@@ -18,6 +18,9 @@ const DRAFTS_PER_RUN = 5;
 const SENDS_PER_RUN = 20;
 const MAX_BAD_ANSWERS = 2;
 const MAX_FAILURES = 4;
+/** How often, and how many times, soon() tries while another check runs. */
+const TRY_EVERY = 5000;
+const MAX_TRIES = 36;
 
 type Tell = (step: Doing['step'], email?: Pick<Doing, 'emailId' | 'position' | 'of'>) => Promise<void>;
 
@@ -76,6 +79,31 @@ export class JobsService {
       return run;
     } finally {
       await this.unlock(id);
+    }
+  }
+
+  /** Tests replace this, so they do not have to wait. */
+  wait = () => new Promise<void>((done) => { setTimeout(done, TRY_EVERY); });
+  private asked = false;
+  private following: Promise<void> | null = null;
+
+  /**
+   * Starts a check that nobody waits for, after a person did something it can go on with. When one is
+   * running already, another follows it. If this fails, the schedule still does the work.
+   */
+  soon(): Promise<void> {
+    this.asked = true;
+    this.following ??= this.follow().catch(() => undefined).finally(() => { this.following = null; });
+    return this.following;
+  }
+
+  private async follow() {
+    for (let tries = 0; this.asked && tries < MAX_TRIES; tries += 1) {
+      this.asked = false;
+      if ('alreadyRunning' in (await this.run('PERSON'))) {
+        this.asked = true;
+        await this.wait();
+      }
     }
   }
 

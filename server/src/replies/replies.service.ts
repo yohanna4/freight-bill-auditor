@@ -72,7 +72,7 @@ export class RepliesService {
     return issues.filter((issue) => !isFinished(issue.state) && issue.billId !== null && theirs.has(issue.billId)).sort((a, b) => a.number - b.number);
   }
 
-  /** The person says which bill an email is about. It is read at the next check. */
+  /** The person says which bill an email is about. A check then reads it. */
   async link(emailId: string, issueId: string): Promise<boolean> {
     const email = await this.store.get('emails', emailId);
     if (!canLink(email) || !(await this.candidates(email)).some(({ id }) => id === issueId)) return false;

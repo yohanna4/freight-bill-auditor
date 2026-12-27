@@ -254,7 +254,8 @@ describe('answering a question and linking an email', () => {
     expect((await call('POST', '/api/emails/lost/link', 'owner', {})).status).toBe(400);
     expect((await call('POST', '/api/emails/lost/link', 'owner', { issueId: 'FB-999' })).status).toBe(409);
     expect((await call('POST', '/api/emails/lost/link', 'owner', { issueId: listed.canBeAbout[0].id })).status).toBe(200);
-    expect(await world.store.get('emails', 'lost')).toMatchObject({ status: 'TO_READ', replyTo: [listed.canBeAbout[0].id] });
+    // A check starts by itself, and reads it.
+    await expect.poll(() => world.store.get('emails', 'lost')).toMatchObject({ status: 'DONE', replyTo: [listed.canBeAbout[0].id] });
   });
   it('counts how many emails people changed', async () => {
     expect(await (await call('GET', '/api/settings', 'owner')).json()).toMatchObject({ emailsDecided: 1, emailsChanged: 0 });

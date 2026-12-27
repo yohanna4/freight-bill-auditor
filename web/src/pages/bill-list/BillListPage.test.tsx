@@ -88,7 +88,7 @@ describe('an email the agent could not place', () => {
     const user = await open();
     await user.selectOptions(await screen.findByRole('combobox'), 'FB-104');
     await user.click(screen.getByRole('button', { name: 'Link' }));
-    expect(await screen.findByText('Linked to FB-104. The agent reads it at the next check')).toBeTruthy();
+    expect(await screen.findByText('Linked to FB-104. The agent is reading it now')).toBeTruthy();
     expect(calls.find((call) => call.key === 'POST /api/emails/m1/link')?.body).toEqual({ issueId: 'FB-104' });
   });
 });

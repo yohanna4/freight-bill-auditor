@@ -7,7 +7,10 @@ export function problems({ gmail, lastErrors, lastCheckAt, oldestWaitingAt, many
   const list: { text: string; link?: boolean }[] = [];
   if (gmail.status === 'RECONNECT') list.push({ text: 'Gmail access has ended. Connect it again', link: true });
   if (gmail.status === 'NOT_CONNECTED') list.push({ text: 'Connect Gmail so the agent can start', link: true });
-  if (lastErrors.some((code) => code.startsWith('GEMINI_'))) list.push({ text: 'Some emails are not read yet. The agent will try again' });
+  // A number means that Gemini refused the request. Trying again does not help until somebody fixes the settings.
+  if (lastErrors.some((code) => /^GEMINI_40[13]$/.test(code))) list.push({ text: 'Gemini refused the key. Fix GEMINI_API_KEY on the server, then check again' });
+  else if (lastErrors.some((code) => /^GEMINI_\d/.test(code))) list.push({ text: 'Gemini refused the request. Check its key and model name on the server' });
+  else if (lastErrors.some((code) => code.startsWith('GEMINI_'))) list.push({ text: 'Some emails are not read yet. The agent will try again' });
   if (lastErrors.some((code) => code.startsWith('EIA_'))) list.push({ text: 'Using saved diesel prices' });
   const other = lastErrors.some((code) => !/^(?:GEMINI_|EIA_|GMAIL_RECONNECT|GMAIL_NOT_CONNECTED)/.test(code));
   if (other) list.push({ text: 'Part of the last check failed. The agent will try again' });

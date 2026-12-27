@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GeminiReader } from './gemini-reader.js';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe('reading with Gemini', () => {
   const other = { document: 0, type: 'OTHER', bill: null, proof: null };
@@ -20,14 +20,23 @@ describe('reading with Gemini', () => {
     expect(JSON.parse(request.body as string)).not.toHaveProperty('tools');
   });
   it('waits when it is busy, and refuses an answer that was cut short', async () => {
-    answerWith(429, {});
+    const limited = answerWith(429, {});
     expect(await reader.read(documents)).toEqual({ kind: 'UNAVAILABLE', reason: 'LIMIT_REACHED' });
-    answerWith(503, {});
-    expect(await reader.read(documents)).toEqual({ kind: 'UNAVAILABLE', reason: 'BUSY' });
+    expect(limited).toHaveBeenCalledTimes(1);
     answerWith(200, { candidates: [{ finishReason: 'MAX_TOKENS' }] });
     expect(await reader.read(documents)).toEqual({ kind: 'BAD_ANSWER' });
     answerWith(400, {});
     await expect(reader.read(documents)).rejects.toThrow('GEMINI_400');
+  });
+  it.each([[200, 'READ'], [503, 'UNAVAILABLE']])('tries once more when it is busy, and then gets %i', async (status, kind) => {
+    vi.useFakeTimers();
+    const answers = [new Response('{}', { status: 503 }), new Response(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '{"documents":[]}' }] } }] }), { status })];
+    const mock = vi.fn(async () => answers.shift()!);
+    vi.stubGlobal('fetch', mock);
+    const result = reader.read(documents);
+    await vi.runAllTimersAsync();
+    expect((await result).kind).toBe(kind);
+    expect(mock).toHaveBeenCalledTimes(2);
   });
   it('uses one request for the documents and the reply together', async () => {
     const calls: { contents: { parts: { text: string }[] }[] }[] = [];

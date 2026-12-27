@@ -6,11 +6,22 @@ export interface GeminiAccess {
   model: string;
 }
 
-/** Sends text and gets JSON text back. No tools are given, so Gemini cannot take any action. */
-export async function askGemini(
-  { apiKey, model }: GeminiAccess,
-  question: { instructions: string; content: string; schema: unknown; timeoutMs: number },
-): Promise<GeminiAnswer> {
+interface Question { instructions: string; content: string; schema: unknown; timeoutMs: number }
+
+const BUSY_WAIT = 4000;
+
+/**
+ * Sends text and gets JSON text back. No tools are given, so Gemini cannot take any action.
+ * Being busy often passes in seconds, so it tries once more. It never does that at the free limit.
+ */
+export async function askGemini(access: GeminiAccess, question: Question): Promise<GeminiAnswer> {
+  const first = await askOnce(access, question);
+  if (first.kind !== 'UNAVAILABLE' || first.reason !== 'BUSY') return first;
+  await new Promise((done) => { setTimeout(done, BUSY_WAIT); });
+  return askOnce(access, question);
+}
+
+async function askOnce({ apiKey, model }: GeminiAccess, question: Question): Promise<GeminiAnswer> {
   let response: Response;
   try {
     response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
