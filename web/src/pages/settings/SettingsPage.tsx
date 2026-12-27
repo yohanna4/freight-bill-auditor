@@ -44,9 +44,11 @@ export function SettingsPage({ api, say, go = (url) => window.location.assign(ur
               <h2>What the agent may do</h2>
               <div className="card pad rows">
                 <div className="row">
-                  <div><b>Send routine emails without asking</b><p>Reminders, proof requests and small disputes. When off, you approve every email.</p>
+                  <div><b>Send routine emails without asking</b><p>{settings.paused && settings.automaticSending
+                    ? 'Off while the agent is paused. It turns on again when you end the pause.'
+                    : 'Reminders, proof requests and small disputes. When off, you approve every email.'}</p>
                     {settings.emailsDecided > 0 && <p>So far, people changed or rejected {settings.emailsChanged} of {settings.emailsDecided} emails.</p>}</div>
-                  <Switch name="Send routine emails without asking" on={settings.automaticSending} busy={busy}
+                  <Switch name="Send routine emails without asking" on={settings.automaticSending && !settings.paused} busy={busy || settings.paused}
                     change={() => void change({ automaticSending: !settings.automaticSending }, settings.automaticSending ? 'You approve every email' : 'Routine emails go out without asking')} />
                 </div>
                 <div className="row">

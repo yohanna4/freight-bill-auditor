@@ -90,7 +90,7 @@
     },
     {
       "id": "10-corrected",
-      "title": "Bill for load 4798: The corrected bill for sample 9",
+      "title": "Bill for load 4798: The corrected bill. Send the waiting fee bill first",
       "subject": "Bill for load 4798",
       "body": "Hello,\n\nPlease find attached our bill for load 4798.\n\nThank you",
       "files": [
@@ -99,7 +99,7 @@
     },
     {
       "id": "11-sent-again",
-      "title": "Bill for load 4819: Sample 5 sent again, with the same number",
+      "title": "Bill for load 4819: The correct bill sent again, with the same number. Send that one first",
       "subject": "Bill for load 4819",
       "body": "Hello,\n\nPlease find attached our bill for load 4819.\n\nThank you",
       "files": [
@@ -186,7 +186,7 @@
     },
     {
       "id": "20-changed-after-ok",
-      "title": "Bill for load 4790: Sample 2 changed after it was OK to pay",
+      "title": "Bill for load 4790: The correct bill, changed after it was OK to pay. Send that one first",
       "subject": "Bill for load 4790",
       "body": "Hello,\n\nPlease find attached our bill for load 4790.\n\nThank you",
       "files": [

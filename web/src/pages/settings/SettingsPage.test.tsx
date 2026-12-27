@@ -17,6 +17,19 @@ describe('settings', () => {
     await screen.findByText('Limit saved');
     expect(calls.at(-1)).toMatchObject({ key: 'PATCH /api/settings', body: { limitCents: 5050 } });
   });
+  it('shows automatic sending as off during a pause, and on again after it', async () => {
+    const saved = { limitCents: 20000, automaticSending: true, paused: true, emailsDecided: 0, emailsChanged: 0 };
+    answers['GET /api/settings'] = () => json(saved);
+    answers['PATCH /api/settings'] = () => json({ ...saved, paused: false });
+    const user = await open('/settings');
+    const automatic = await screen.findByRole('switch', { name: 'Send routine emails without asking' }) as HTMLButtonElement;
+    expect([automatic.getAttribute('aria-checked'), automatic.disabled]).toEqual(['false', true]);
+    expect(screen.getByText(/Off while the agent is paused/)).toBeTruthy();
+    await user.click(screen.getByRole('switch', { name: 'Pause the agent' }));
+    await screen.findByText('The agent is working again');
+    expect(calls.at(-1)).toMatchObject({ body: { paused: false } });
+    expect([automatic.getAttribute('aria-checked'), automatic.disabled]).toEqual(['true', false]);
+  });
   it('shows the old value when saving fails', async () => {
     const user = await open('/settings');
     answers['PATCH /api/settings'] = () => json({}, 500);

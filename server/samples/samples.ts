@@ -151,13 +151,13 @@ export const samples: Sample[] = [
     expected: { issue: 'FB-109', state: 'NEEDS_PERSON', action: 'ASK_PERSON', reason: 'WAITING_FEE' },
   },
   {
-    id: '10-corrected', about: 'The corrected bill for sample 9', ...email('4798'),
+    id: '10-corrected', about: 'The corrected bill. Send the waiting fee bill first', ...email('4798'),
     bill: { carrierId: 'redwing', billNumber: 'RW-5510-A', loadNumber: '4798', layout: 'letter', total: '1,445.31',
       lines: [line('TRIP', 'Line haul', '1,240.00'), line('FUEL', 'Fuel', '205.31')] },
     expected: { issue: 'FB-109', state: 'OK_TO_PAY', action: 'OK_TO_PAY' },
   },
   {
-    id: '11-sent-again', about: 'Sample 5 sent again, with the same number', ...email('4819'),
+    id: '11-sent-again', about: 'The correct bill sent again, with the same number. Send that one first', ...email('4819'),
     bill: { carrierId: 'cedar-line', billNumber: 'CL-3342', loadNumber: '4819', layout: 'letter', total: '1,555.74',
       lines: [line('TRIP', 'Line haul', '1,350.00'), line('FUEL', 'Fuel', '205.74')] },
     expected: { issue: 'FB-105', state: 'OK_TO_PAY', action: 'OK_TO_PAY' },
@@ -218,7 +218,7 @@ export const samples: Sample[] = [
     expected: { issue: 'FB-117', state: 'EMAIL_READY', action: 'DISPUTE', overchargeCents: 40000 },
   },
   {
-    id: '20-changed-after-ok', about: 'Sample 2 changed after it was OK to pay', ...email('4790'),
+    id: '20-changed-after-ok', about: 'The correct bill, changed after it was OK to pay. Send that one first', ...email('4790'),
     bill: { carrierId: 'cedar-line', billNumber: 'CL-3301', loadNumber: '4790', layout: 'letter', total: '1,485.59',
       lines: [line('TRIP', 'Line haul', '1,230.00'), line('FUEL', 'Fuel', '255.59')] },
     expected: { issue: 'FB-118', state: 'NEEDS_PERSON', action: 'WARN_ALREADY_CLEARED' },

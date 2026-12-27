@@ -5,5 +5,10 @@
 .demobar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0}
 .scenario{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding:8px 0}
 .scenario+.scenario{border-top:1px solid var(--line)}
-.scenario summary{font-weight:500}
+.scenario summary{font-weight:500}.scenario small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+/* One kind of email, which opens to show its emails */
+.kinds{padding:4px 24px}.kind+.kind{border-top:1px solid var(--line)}
+.kind>summary{min-height:52px;font-weight:600}.kind>summary small{margin-left:auto;color:var(--soft);font-size:14px;font-weight:500}
+.kind>p{padding-bottom:4px;font-size:15px}.kind>ul{padding-bottom:10px}
+@media (max-width:600px){.kinds{padding:2px 16px}}
 @media (min-width:1000px){.sides{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}}

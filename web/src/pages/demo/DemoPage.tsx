@@ -9,6 +9,7 @@ import { useAction } from '../../hooks/use-action';
 import { useDoing } from '../../hooks/use-doing';
 import { useLoaded } from '../../hooks/use-loaded';
 import { describeDoing } from '../../lib/agent-status';
+import { billGroups, replyGroups, splitTitle } from './scenarios';
 
 type Phase = 'NOTHING' | 'WAITING' | 'WORKING' | 'FINISHED';
 
@@ -59,17 +60,28 @@ export function DemoPage({ api, say, go = (url) => window.location.assign(url) }
       say('Gmail could not be opened. Try again');
     }
   });
-  const scenario = ({ id, title, subject, body, files }: DemoEmail, issueId?: string) => (
-    <li className="scenario" key={id}>
-      <details>
-        <summary>{title}</summary>
-        {subject && <p><b>{subject}</b></p>}
-        <blockquote>{body}</blockquote>
-        {files.length > 0 && <p className="soft file"><Paperclip />{files.join(', ')}</p>}
-      </details>
-      <button className="btn" disabled={busy} aria-label={`Send: ${title}`} onClick={() => void send(id, issueId)}><Send />{sending === `${issueId ?? ''}${id}` ? 'Sending…' : 'Send'}</button>
-    </li>
-  );
+  const scenario = ({ id, title, subject, body, files }: DemoEmail, issueId?: string) => {
+    const { load, what } = splitTitle(title);
+    return (
+      <li className="scenario" key={id}>
+        <details>
+          <summary><span>{what}{load && <small>{load}</small>}</span></summary>
+          {subject && <p><b>{subject}</b></p>}
+          <blockquote>{body}</blockquote>
+          {files.length > 0 && <p className="soft file"><Paperclip />{files.join(', ')}</p>}
+        </details>
+        <button className="btn" disabled={busy} aria-label={`Send: ${title}`} onClick={() => void send(id, issueId)}><Send />{sending === `${issueId ?? ''}${id}` ? 'Sending…' : 'Send'}</button>
+      </li>
+    );
+  };
+  // The first group is open, because it is the one to start with.
+  const grouped = (groups: ReturnType<typeof billGroups>, issueId?: string) => groups.map(({ name, hint, emails }, index) => (
+    <details className="kind" key={name} open={index === 0}>
+      <summary>{name}<small>{emails.length}</small></summary>
+      {hint && <p className="soft">{hint}</p>}
+      <ul>{emails.map((email) => scenario(email, issueId))}</ul>
+    </details>
+  ));
 
   return (
     <>
@@ -94,7 +106,7 @@ export function DemoPage({ api, say, go = (url) => window.location.assign(url) }
             <div className="sides">
               <section className="group">
                 <h2>1. Send a bill</h2>
-                <ul className="card pad">{bills.map((email) => scenario(email))}</ul>
+                <div className="card kinds">{grouped(billGroups(bills))}</div>
               </section>
               <section className="group">
                 <h2>2. Approve in the agent’s app, then reply here</h2>
@@ -104,7 +116,7 @@ export function DemoPage({ api, say, go = (url) => window.location.assign(url) }
                     <summary>{issueId}, {title}</summary>
                     {received && <><p><b>{received.subject}</b></p><blockquote>{received.body}</blockquote></>}
                     <h3>Reply with</h3>
-                    <ul>{choices.map((reply) => scenario(reply, issueId))}</ul>
+                    {grouped(replyGroups(choices), issueId)}
                   </details>
                 ))}
               </section>
